@@ -1,0 +1,222 @@
+/* Only the weights the markup actually uses. El Messiri is display-only and
+   every heading is bold; 400 covers the one non-bold nav item. */
+@import '@fontsource/el-messiri/arabic-400.css';
+@import '@fontsource/el-messiri/arabic-700.css';
+@import '@fontsource/el-messiri/400.css';
+@import '@fontsource/el-messiri/700.css';
+@import '@fontsource/tajawal/arabic-300.css';
+@import '@fontsource/tajawal/arabic-400.css';
+@import '@fontsource/tajawal/arabic-500.css';
+@import '@fontsource/tajawal/arabic-700.css';
+@import '@fontsource/tajawal/300.css';
+@import '@fontsource/tajawal/400.css';
+@import '@fontsource/tajawal/500.css';
+@import '@fontsource/tajawal/700.css';
+
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Colours sampled directly from the brand deck (مخازن.pdf):
+   teal #0F6679 is the dominant field, amber #F59D05 is the logo mark.
+   Tints/shades below are derived from those two anchors only.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-teal-50: #eef6f8;
+  --color-teal-100: #d5e4e8;
+  --color-teal-200: #a8c9d1;
+  --color-teal-300: #6ba3b1;
+  --color-teal-400: #2f7f92;
+  --color-teal-500: #0f6679; /* brand primary */
+  --color-teal-600: #0d5a6b;
+  --color-teal-700: #0b4e5c;
+  --color-teal-800: #083b46;
+  --color-teal-900: #052831;
+  --color-teal-950: #031a20;
+
+  --color-amber-300: #ffd27a;
+  --color-amber-400: #ffb733;
+  --color-amber-500: #f59d05; /* brand accent */
+  --color-amber-600: #d98903;
+  --color-amber-700: #a86a02;
+
+  --color-sand-50: #fdfcfa;
+  --color-sand-100: #f7f4ee;
+  --color-sand-200: #ece6da;
+
+  --font-display: 'El Messiri', 'Tajawal', serif;
+  --font-body: 'Tajawal', system-ui, sans-serif;
+
+  /* Motion — one shared easing vocabulary so everything feels related. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Theming.
+
+   The page alternates two bands: A is the calm one (About, Products, Contact),
+   B is the contrast one (Why Us, Identity). In light mode that contrast comes
+   from flipping cream against deep teal; in dark mode both bands are dark and
+   separate by depth instead. So each band owns its own surface + text tokens
+   rather than there being one global "text colour" — what reads correctly
+   depends on the band, not just the theme.
+
+   Amber never changes. It is the logo.
+--------------------------------------------------------------------------- */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --band-a-bg: var(--color-sand-100);
+  --band-a-heading: var(--color-teal-700);
+  --band-a-ink: color-mix(in oklab, var(--color-teal-900) 80%, transparent);
+  --band-a-faint: color-mix(in oklab, var(--color-teal-900) 68%, transparent);
+  --band-a-rule: color-mix(in oklab, var(--color-teal-900) 12%, transparent);
+  --band-a-field: var(--color-sand-50);
+  --band-a-accent: #9a6002;
+
+  --band-b-bg: var(--color-teal-700);
+  --band-b-bg-soft: var(--color-teal-600);
+  --band-b-heading: var(--color-sand-50);
+  --band-b-ink: color-mix(in oklab, var(--color-sand-100) 76%, transparent);
+  --band-b-rule: color-mix(in oklab, var(--color-sand-100) 14%, transparent);
+  --band-b-card: color-mix(in oklab, var(--color-sand-100) 5%, transparent);
+
+  --chrome-bg: color-mix(in oklab, var(--color-sand-100) 92%, transparent);
+  --chrome-ink: var(--color-teal-900);
+  --chrome-rule: color-mix(in oklab, var(--color-teal-900) 14%, transparent);
+
+  --footer-bg: var(--color-teal-900);
+  --footer-ink: color-mix(in oklab, var(--color-sand-100) 62%, transparent);
+  --footer-rule: color-mix(in oklab, var(--color-sand-100) 14%, transparent);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --band-a-bg: var(--color-teal-900);
+  --band-a-heading: var(--color-sand-50);
+  --band-a-ink: color-mix(in oklab, var(--color-sand-100) 70%, transparent);
+  --band-a-faint: color-mix(in oklab, var(--color-sand-100) 52%, transparent);
+  --band-a-rule: color-mix(in oklab, var(--color-sand-100) 12%, transparent);
+  --band-a-field: color-mix(in oklab, var(--color-sand-100) 6%, transparent);
+  --band-a-accent: var(--color-amber-500);
+
+  --band-b-bg: var(--color-teal-950);
+  --band-b-bg-soft: var(--color-teal-900);
+  --band-b-heading: var(--color-sand-50);
+  --band-b-ink: color-mix(in oklab, var(--color-sand-100) 66%, transparent);
+  --band-b-rule: color-mix(in oklab, var(--color-sand-100) 12%, transparent);
+  --band-b-card: color-mix(in oklab, var(--color-sand-100) 4%, transparent);
+
+  --chrome-bg: color-mix(in oklab, var(--color-teal-950) 92%, transparent);
+  --chrome-ink: var(--color-sand-100);
+  --chrome-rule: color-mix(in oklab, var(--color-sand-100) 14%, transparent);
+
+  --footer-bg: #011216;
+  --footer-ink: color-mix(in oklab, var(--color-sand-100) 60%, transparent);
+  --footer-rule: color-mix(in oklab, var(--color-sand-100) 12%, transparent);
+}
+
+/* `inline` so the utilities resolve the variable at use time — that is what
+   lets a single class restyle itself when data-theme flips. */
+@theme inline {
+  --color-band-a: var(--band-a-bg);
+  --color-band-a-heading: var(--band-a-heading);
+  --color-band-a-ink: var(--band-a-ink);
+  --color-band-a-faint: var(--band-a-faint);
+  --color-band-a-rule: var(--band-a-rule);
+  --color-band-a-field: var(--band-a-field);
+  --color-band-a-accent: var(--band-a-accent);
+
+  --color-band-b: var(--band-b-bg);
+  --color-band-b-soft: var(--band-b-bg-soft);
+  --color-band-b-heading: var(--band-b-heading);
+  --color-band-b-ink: var(--band-b-ink);
+  --color-band-b-rule: var(--band-b-rule);
+  --color-band-b-card: var(--band-b-card);
+
+  --color-chrome: var(--chrome-bg);
+  --color-chrome-ink: var(--chrome-ink);
+  --color-chrome-rule: var(--chrome-rule);
+
+  --color-footer: var(--footer-bg);
+  --color-footer-ink: var(--footer-ink);
+  --color-footer-rule: var(--footer-rule);
+}
+
+@layer base {
+  html {
+    /* Lenis drives scrolling; native smooth-scroll would fight it. */
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-band-a font-body text-band-a-ink antialiased;
+    overflow-x: hidden;
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  /* Visible focus ring for keyboard users, suppressed for mouse clicks. */
+  :focus-visible {
+    outline: 2px solid var(--color-amber-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@keyframes scrollHint {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply not-sr-only fixed top-4 z-[100] rounded-full bg-amber-500 px-6 py-3 font-bold text-teal-900;
+    inset-inline-start: 1rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: strip transforms/animation everywhere and reveal any content
+   that would otherwise be waiting on a scroll trigger to fade in.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Reveals never run, so anything that would have waited on a scroll trigger
+     must be shown outright — including the clip-path variants, which would
+     otherwise leave content clipped away to nothing. */
+  [data-reveal],
+  [data-parallax],
+  [data-hero-content],
+  [data-hero-line] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

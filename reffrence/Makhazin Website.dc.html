@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: oklch(97% 0.012 85); }
+    a { color: oklch(55% 0.14 250); text-decoration: none; }
+    a:hover { color: oklch(45% 0.16 250); }
+    @keyframes archDraw { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    @keyframes bob { 0%,100% { transform: translateY(0); opacity:0.5; } 50% { transform: translateY(8px); opacity:1; } }
+  </style>
+</helmet>
+
+<div dir="{{ dir }}" style="font-family:'Cairo',sans-serif; background:oklch(97% 0.012 85); color:oklch(22% 0.02 260); overflow-x:hidden; position:relative;">
+
+  <!-- NAV -->
+  <div style="{{ navStyle }}">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div style="width:30px; height:38px; position:relative;">
+        <div style="width:30px; height:38px; background:oklch(78% 0.14 90); border-radius:50% 50% 0 0;"></div>
+        <div style="width:16px; height:26px; background:{{ navMarkCutout }}; border-radius:50% 50% 0 0; position:absolute; bottom:0; left:50%; transform:translateX(-50%); transition:background 0.4s;"></div>
+      </div>
+      <div style="font-weight:800; letter-spacing:0.04em; font-size:15px; color:{{ navTextColor }}; transition:color 0.4s;">MAKHAZIN</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:28px;">
+      <div style="display:flex; gap:24px; font-size:14px; font-weight:600; color:{{ navTextColor }}; transition:color 0.4s;">
+        <div style="cursor:pointer;" style-hover="opacity:0.6;" onClick="{{ scrollToAbout }}">{{ t.navAbout }}</div>
+        <div style="cursor:pointer;" style-hover="opacity:0.6;" onClick="{{ scrollToWhy }}">{{ t.navWhy }}</div>
+        <div style="cursor:pointer;" style-hover="opacity:0.6;" onClick="{{ scrollToContact }}">{{ t.navContact }}</div>
+      </div>
+      <div onClick="{{ toggleLang }}" style="cursor:pointer; border:1.5px solid {{ navTextColor }}; color:{{ navTextColor }}; border-radius:999px; padding:6px 14px; font-size:12px; font-weight:700; letter-spacing:0.06em; transition:all 0.4s;" style-hover="background:oklch(78% 0.14 90); border-color:oklch(78% 0.14 90); color:oklch(20% 0.03 260);">{{ langLabel }}</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div style="min-height:100vh; background:linear-gradient(175deg, oklch(24% 0.05 255) 0%, oklch(16% 0.045 258) 100%); position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:120px 24px 80px; overflow:hidden;">
+    <div style="position:absolute; top:{{ parallax1 }}px; left:-60px; width:220px; height:270px; opacity:0.08; pointer-events:none;">
+      <div style="width:220px; height:270px; background:oklch(78% 0.14 90); border-radius:50% 50% 0 0;"></div>
+      <div style="width:120px; height:190px; background:oklch(16% 0.045 258); border-radius:50% 50% 0 0; position:absolute; bottom:0; left:50%; transform:translateX(-50%);"></div>
+    </div>
+    <div style="position:absolute; bottom:{{ parallax2 }}px; right:-80px; width:260px; height:320px; opacity:0.07; pointer-events:none;">
+      <div style="width:260px; height:320px; background:oklch(78% 0.14 90); border-radius:50% 50% 0 0;"></div>
+      <div style="width:145px; height:225px; background:oklch(16% 0.045 258); border-radius:50% 50% 0 0; position:absolute; bottom:0; left:50%; transform:translateX(-50%);"></div>
+    </div>
+
+    <div style="opacity:{{ heroOpacity }}; transform:translateY({{ heroShift }}px); display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; z-index:1;">
+      <div style="width:130px; height:158px; position:relative; margin-bottom:36px; animation:archDraw 1.4s cubic-bezier(0.16,1,0.3,1) both;">
+        <div style="width:130px; height:158px; background:linear-gradient(160deg, oklch(82% 0.14 92), oklch(70% 0.15 80)); border-radius:50% 50% 0 0;"></div>
+        <div style="width:70px; height:108px; background:oklch(16% 0.045 258); border-radius:50% 50% 0 0; position:absolute; bottom:0; left:50%; transform:translateX(-50%);"></div>
+      </div>
+      <div style="font-size:clamp(30px,6vw,58px); font-weight:900; letter-spacing:0.02em; color:oklch(97% 0.01 90); line-height:1.15;">{{ t.heroTitleTop }}</div>
+      <div style="font-size:clamp(14px,2.2vw,20px); font-weight:600; letter-spacing:0.18em; color:oklch(78% 0.14 90); margin-top:10px; text-transform:uppercase;">{{ t.heroTitleSub }}</div>
+      <div style="font-size:clamp(15px,2vw,19px); color:oklch(80% 0.02 260); margin-top:28px; max-width:520px; line-height:1.7;">{{ t.heroTagline }}</div>
+      <div onClick="{{ scrollToContact }}" style="margin-top:40px; background:oklch(78% 0.14 90); color:oklch(18% 0.03 260); font-weight:800; font-size:15px; padding:16px 40px; border-radius:999px; cursor:pointer; transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s;" style-hover="transform:scale(1.08) rotate(-1deg); box-shadow:0 12px 30px oklch(78% 0.14 90 / 0.35);">{{ t.heroCta }}</div>
+    </div>
+
+    <div style="position:absolute; bottom:36px; display:flex; flex-direction:column; align-items:center; gap:8px; opacity:{{ heroOpacity }};">
+      <div style="font-size:11px; letter-spacing:0.16em; color:oklch(70% 0.02 260); text-transform:uppercase;">{{ t.scrollHint }}</div>
+      <div style="width:1px; height:34px; background:oklch(70% 0.02 260); animation:bob 1.6s ease-in-out infinite;"></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div ref="{{ refs.about }}" style="background:oklch(97% 0.012 85); padding:120px 8vw; display:flex; gap:64px; flex-wrap:wrap; align-items:center; justify-content:center;">
+    <div style="flex:1 1 380px; max-width:460px; opacity:{{ visAbout }}; transform:translateY({{ visAboutY }}px); transition:opacity 0.9s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1);">
+      <div style="font-size:12px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:oklch(60% 0.13 85);">{{ t.aboutKicker }}</div>
+      <div style="font-size:clamp(24px,3.4vw,36px); font-weight:800; margin-top:14px; line-height:1.35; color:oklch(24% 0.05 255);">{{ t.aboutTitle }}</div>
+      <sc-for list="{{ t.aboutBody }}" as="para" hint-placeholder-count="3">
+        <div style="font-size:16px; line-height:1.85; color:oklch(38% 0.02 260); margin-top:20px;">{{ para }}</div>
+      </sc-for>
+    </div>
+    <div style="flex:1 1 340px; max-width:440px; opacity:{{ visAbout }}; transform:translateY({{ visAboutY }}px); transition:opacity 0.9s ease 0.15s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.15s;">
+      <div style="width:100%; aspect-ratio:4/5; border-radius:8px; background:repeating-linear-gradient(135deg, oklch(88% 0.02 85), oklch(88% 0.02 85) 12px, oklch(92% 0.015 85) 12px, oklch(92% 0.015 85) 24px); display:flex; align-items:center; justify-content:center; text-align:center; padding:24px;">
+        <div style="font-family:monospace; font-size:12px; color:oklch(50% 0.02 260); letter-spacing:0.02em;">photo placeholder —<br/>Leptis Magna arch / Ghirza gates</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY US -->
+  <div ref="{{ refs.why }}" style="background:linear-gradient(175deg, oklch(24% 0.05 255) 0%, oklch(18% 0.048 258) 100%); padding:120px 8vw;">
+    <div style="text-align:center; opacity:{{ visWhy }}; transform:translateY({{ visWhyY }}px); transition:opacity 0.9s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1);">
+      <div style="font-size:12px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:oklch(78% 0.14 90);">{{ t.whyKicker }}</div>
+      <div style="font-size:clamp(24px,3.4vw,38px); font-weight:800; margin-top:14px; color:oklch(97% 0.01 90);">{{ t.whyTitle }}</div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:24px; justify-content:center; margin-top:56px;">
+      <sc-for list="{{ t.whyCards }}" as="card" hint-placeholder-count="5">
+        <div style="width:220px; background:oklch(28% 0.04 258 / 0.6); border:1px solid oklch(40% 0.03 258); border-radius:12px; padding:32px 24px; opacity:{{ visWhy }}; transform:translateY({{ visWhyY }}px); transition:opacity 0.9s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1), border-color 0.35s, background 0.35s;" style-hover="transform:translateY(-10px) scale(1.03); border-color:oklch(78% 0.14 90); background:oklch(30% 0.045 258 / 0.85);">
+          <div style="width:14px; height:14px; border-radius:50%; border:2.5px solid oklch(78% 0.14 90); margin-bottom:18px;"></div>
+          <div style="font-size:17px; font-weight:800; color:oklch(97% 0.01 90);">{{ card.t }}</div>
+          <div style="font-size:14px; line-height:1.7; color:oklch(75% 0.02 260); margin-top:10px;">{{ card.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div ref="{{ refs.contact }}" style="background:oklch(97% 0.012 85); padding:120px 8vw; display:flex; gap:64px; flex-wrap:wrap; justify-content:center;">
+    <div style="flex:1 1 340px; max-width:420px; opacity:{{ visContact }}; transform:translateY({{ visContactY }}px); transition:opacity 0.9s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1);">
+      <div style="font-size:12px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:oklch(60% 0.13 85);">{{ t.contactKicker }}</div>
+      <div style="font-size:clamp(24px,3.4vw,36px); font-weight:800; margin-top:14px; color:oklch(24% 0.05 255); line-height:1.3;">{{ t.contactTitle }}</div>
+      <div style="margin-top:36px; display:flex; flex-direction:column; gap:22px;">
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:oklch(60% 0.02 260);">{{ t.contactAddrLabel }}</div>
+          <div style="font-size:16px; margin-top:4px; color:oklch(28% 0.02 260);">{{ t.contactAddr }}</div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:oklch(60% 0.02 260);">{{ t.contactPhoneLabel }}</div>
+          <div style="font-size:16px; margin-top:4px; color:oklch(28% 0.02 260);">{{ t.contactPhone }}</div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:oklch(60% 0.02 260);">{{ t.contactEmailLabel }}</div>
+          <div style="font-size:16px; margin-top:4px; color:oklch(28% 0.02 260);">{{ t.contactEmail }}</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 380px; max-width:460px; opacity:{{ visContact }}; transform:translateY({{ visContactY }}px); transition:opacity 0.9s ease 0.15s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.15s; display:flex; flex-direction:column; gap:16px;">
+      <input type="text" placeholder="{{ t.formName }}" style="padding:16px 18px; border-radius:8px; border:1.5px solid oklch(85% 0.01 85); font-family:'Cairo',sans-serif; font-size:15px; background:oklch(99% 0.005 85);"/>
+      <input type="email" placeholder="{{ t.formEmail }}" style="padding:16px 18px; border-radius:8px; border:1.5px solid oklch(85% 0.01 85); font-family:'Cairo',sans-serif; font-size:15px; background:oklch(99% 0.005 85);"/>
+      <textarea placeholder="{{ t.formMsg }}" rows="4" style="padding:16px 18px; border-radius:8px; border:1.5px solid oklch(85% 0.01 85); font-family:'Cairo',sans-serif; font-size:15px; resize:none; background:oklch(99% 0.005 85);"></textarea>
+      <div style="align-self:{{ formBtnAlign }}; background:oklch(24% 0.05 255); color:oklch(97% 0.01 90); font-weight:800; font-size:15px; padding:15px 38px; border-radius:999px; cursor:pointer; text-align:center; transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);" style-hover="transform:scale(1.06);">{{ t.formSubmit }}</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="background:oklch(16% 0.045 258); padding:40px 8vw; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div style="width:22px; height:28px; position:relative;">
+        <div style="width:22px; height:28px; background:oklch(78% 0.14 90); border-radius:50% 50% 0 0;"></div>
+        <div style="width:12px; height:19px; background:oklch(16% 0.045 258); border-radius:50% 50% 0 0; position:absolute; bottom:0; left:50%; transform:translateX(-50%);"></div>
+      </div>
+      <div style="font-size:13px; font-weight:700; letter-spacing:0.06em; color:oklch(85% 0.01 90);">MAKHAZIN · {{ t.footerTagline }}</div>
+    </div>
+    <div style="font-size:13px; color:oklch(60% 0.02 260);">© 2026 Makhazin Alduwalia — {{ t.footerRights }}</div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const AR = {
+  navAbout:'من نحن', navWhy:'لماذا نحن', navContact:'تواصل معنا',
+  heroTitleTop:'مخازن الدولية', heroTitleSub:'لإستيراد المواد الغذائية',
+  heroTagline:'إرث ليبي عريق في التجارة، وثقة تُبنى بالجودة',
+  heroCta:'تواصل معنا', scrollHint:'مرر للأسفل',
+  aboutKicker:'قصة الهوية', aboutTitle:'من بوابات قرزة إلى قوس لبدة',
+  aboutBody:[
+    'بعد دراسة طويلة للسوق والمنافسين، بُني شكل العلامة بطريقة أثرية تعكس التراث الليبي في التجارة، وتراعي الفئة العمرية لعملائنا الممتدة بين 30 و55 عامًا، ليشعروا بالانتماء وبأن الشعار مألوف لديهم.',
+    'استُلهم الشكل من عناصر العمارة والبوابات الأثرية في مدينة قرزة، وقوس سبتيموس سفيروس عند مدخل مدينة لبدة الكبرى — مدينتان اشتهرتا كمركز حيوي للتجارة والزراعة على طريق القوافل بين شمال ليبيا وجنوبها.',
+    'اللون الأصفر يمثل النشاط والنمو والحيوية، والأزرق يمنح انطباعًا بالرسمية والاحترافية — توازن يعكس شخصية العلامة.'
+  ],
+  whyKicker:'شخصية العلامة', whyTitle:'لماذا مخازن الدولية',
+  whyCards:[
+    {t:'الموثوقية', d:'علاقات عمل مبنية على الثقة والشفافية في كل شحنة.'},
+    {t:'الاحترافية', d:'إدارة دقيقة لكل مراحل الاستيراد والتوريد.'},
+    {t:'الجودة', d:'معايير صارمة لاختيار وتخزين المواد الغذائية.'},
+    {t:'حديث وبسيط', d:'أسلوب عمل واضح وسلس بلا تعقيد.'},
+    {t:'الكفاءة', d:'تنفيذ سريع يراعي جدارة الشركة بالثقة.'}
+  ],
+  contactKicker:'تواصل معنا', contactTitle:'نسعد بخدمتكم',
+  contactAddrLabel:'العنوان', contactAddr:'طرابلس، ليبيا',
+  contactPhoneLabel:'الهاتف', contactPhone:'أضف رقم الهاتف',
+  contactEmailLabel:'البريد الإلكتروني', contactEmail:'أضف البريد الإلكتروني',
+  formName:'الاسم', formEmail:'البريد الإلكتروني', formMsg:'رسالتك', formSubmit:'إرسال',
+  footerTagline:'لإستيراد المواد الغذائية', footerRights:'جميع الحقوق محفوظة'
+};
+const EN = {
+  navAbout:'About', navWhy:'Why Us', navContact:'Contact',
+  heroTitleTop:'MAKHAZIN ALDUWALIA', heroTitleSub:'TO IMPORT FOODSTUFFS',
+  heroTagline:'A Libyan heritage of trade, built on trust',
+  heroCta:'Get in touch', scrollHint:'Scroll',
+  aboutKicker:'The identity story', aboutTitle:'From the gates of Ghirza to the arch of Leptis Magna',
+  aboutBody:[
+    "After long research into the market and competitors, our mark was built in an archaeological style that reflects Libya's trading heritage — and speaks to our customers, aged 30 to 55, so the mark feels familiar and gives them a sense of belonging.",
+    "The shape draws on the architecture and ancient gates of Ghirza, and the Arch of Septimius Severus at the entrance to Leptis Magna — two cities that stood as vital centers of trade and agriculture on the caravan route between the north and south of Libya.",
+    "Yellow stands for activity, growth and vitality; blue lends a sense of formality and professionalism — a balance that reflects the character of the brand."
+  ],
+  whyKicker:'Brand personality', whyTitle:'Why Makhazin Alduwalia',
+  whyCards:[
+    {t:'Trustworthy', d:'Business relationships built on trust and transparency, shipment after shipment.'},
+    {t:'Professional', d:'Careful management across every stage of import and supply.'},
+    {t:'Quality', d:'Strict standards for sourcing and storing foodstuffs.'},
+    {t:'Modern & Simple', d:'A clear, smooth way of working, without complication.'},
+    {t:'Efficient', d:"Fast execution that lives up to the company's credibility."}
+  ],
+  contactKicker:'Contact', contactTitle:'We would love to hear from you',
+  contactAddrLabel:'Address', contactAddr:'Tripoli, Libya',
+  contactPhoneLabel:'Phone', contactPhone:'Add phone number',
+  contactEmailLabel:'Email', contactEmail:'Add email address',
+  formName:'Name', formEmail:'Email', formMsg:'Message', formSubmit:'Send',
+  footerTagline:'TO IMPORT FOODSTUFFS', footerRights:'All rights reserved'
+};
+
+class Component extends DCLogic {
+  state = {
+    lang: 'ar',
+    scrollY: 0,
+    vis: { about: false, why: false, contact: false }
+  };
+
+  constructor(props) {
+    super(props);
+    this._refs = {};
+    this._observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const key = entry.target.dataset.key;
+          this.setState((s) => ({ vis: { ...s.vis, [key]: true } }));
+          this._observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+  }
+
+  componentDidMount() {
+    this._onScroll = () => {
+      window.requestAnimationFrame(() => this.setState({ scrollY: window.scrollY }));
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    Object.values(this._refs).forEach((node) => this._observer.observe(node));
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    if (this._observer) this._observer.disconnect();
+  }
+
+  bindRef(key) {
+    return (node) => {
+      if (node && !this._refs[key]) {
+        node.dataset.key = key;
+        this._refs[key] = node;
+        if (this._observer) this._observer.observe(node);
+      }
+    };
+  }
+
+  scrollTo(key) {
+    const node = this._refs && this._refs[key];
+    if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  renderVals() {
+    const lang = this.state.lang;
+    const t = lang === 'ar' ? AR : EN;
+    const dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const scrollY = this.state.scrollY;
+    const navScrolled = scrollY > 80;
+    const heroOpacity = Math.max(0, 1 - scrollY / 480);
+    const heroShift = Math.min(scrollY * 0.25, 80);
+
+    const mk = (v) => (v ? 1 : 0);
+    const visAbout = mk(this.state.vis.about);
+    const visWhy = mk(this.state.vis.why);
+    const visContact = mk(this.state.vis.contact);
+
+    return {
+      lang, dir, t,
+      langLabel: lang === 'ar' ? 'EN' : 'AR',
+      toggleLang: () => this.setState((s) => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      navStyle: `position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:18px 6vw; transition:background 0.4s, box-shadow 0.4s; background:${navScrolled ? 'oklch(97% 0.012 85 / 0.92)' : 'transparent'}; backdrop-filter:${navScrolled ? 'blur(10px)' : 'none'}; box-shadow:${navScrolled ? '0 2px 20px oklch(0% 0 0 / 0.06)' : 'none'};`,
+      navTextColor: navScrolled ? 'oklch(22% 0.05 255)' : 'oklch(97% 0.01 90)',
+      navMarkCutout: navScrolled ? 'oklch(97% 0.012 85)' : 'oklch(20% 0.05 258)',
+      parallax1: 40 + scrollY * 0.12,
+      parallax2: 40 - scrollY * 0.1,
+      heroOpacity, heroShift,
+      visAbout, visAboutY: visAbout ? 0 : 24,
+      visWhy, visWhyY: visWhy ? 0 : 24,
+      visContact, visContactY: visContact ? 0 : 24,
+      formBtnAlign: dir === 'rtl' ? 'flex-end' : 'flex-start',
+      refs: { about: this.bindRef('about'), why: this.bindRef('why'), contact: this.bindRef('contact') },
+      scrollToAbout: () => this.scrollTo('about'),
+      scrollToWhy: () => this.scrollTo('why'),
+      scrollToContact: () => this.scrollTo('contact')
+    };
+  }
+}
+
+</script>
+</body>
+</html>
